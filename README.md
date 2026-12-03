@@ -11,7 +11,7 @@ MobileForm is an extension for [ComfyUI](https://github.com/comfyanonymous/Comfy
 ## Changelog
 
 ### 2026-12-03
-- New layout - 2 columns. Now supports toggle buttons, subgraphs, expandable text area, movable run and mobileForm button.
+- New layout - 2 columns. Now supports toggle buttons, subgraphs, expandable text area, movable run and mobileForm button. its own image feed at the bottom.
 
 
 ## Example
