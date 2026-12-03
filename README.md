@@ -43,8 +43,6 @@ Simple primitive nodes for numbers and text works the best. Other nodes may or m
 
 If the MobileForm icon is not visible, then try adding `#mobile` to the URL and refreshing the page.
 
-With [Pysssss](https://github.com/pythongosssss/ComfyUI-Custom-Scripts) extension you can easily view the generated images.
-
 ## Installation
 
 At the `custom_nodes` directory of your ComfyUI installation, clone this repository, which can be done via following git command.
