@@ -7,6 +7,13 @@ This is a fork of [123jimin/ComfyUI-MobileForm](https://github.com/123jimin/Comf
 
 MobileForm is an extension for [ComfyUI](https://github.com/comfyanonymous/ComfyUI), providing simple form for any workflows, suitable for use on mobile phones.
 
+
+## Changelog
+
+### 2026-12-03
+- New layout - 2 columns. Now supports toggle buttons, subgraphs, expandable text area, movable run and mobileForm button.
+
+
 ## Example
 
 A Sample workflow is available in the repo. and here is how the icon appears -
@@ -15,11 +22,11 @@ A Sample workflow is available in the repo. and here is how the icon appears -
 
 A "mobile-friendly" form will be automatically created based on that workflow.
 
-![Mobile UI](/screens/b.png)
+![Mobile UI](/screens/c.png)
 
 Screenshot from a phone -
 
-![Mobile](/screens/IMG_6519.JPG)
+![Mobile](/screens/IMG_6537.JPG)
 
 ## How to Use
 
