@@ -1,0 +1,507 @@
+/* Phone icon, used by both the ComfyUI action bar button and the MobileForm top bar. */
+.mobileform-phone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobileform-phone-icon::before {
+    content: "";
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='2.5' width='11' height='19' rx='2.5'/%3E%3Cline x1='10' y1='5.5' x2='14' y2='5.5'/%3E%3Ccircle cx='12' cy='18.2' r='0.9' fill='black' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='2.5' width='11' height='19' rx='2.5'/%3E%3Cline x1='10' y1='5.5' x2='14' y2='5.5'/%3E%3Ccircle cx='12' cy='18.2' r='0.9' fill='black' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.comfy-mobile-form {
+    position: fixed;
+    inset: 0;
+    /* Over the ComfyUI top bar (1001) and bottom panel (1000), under dialogs (1100+) and toasts (9999). */
+    z-index: 1050;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--bg-color);
+    color: var(--fg-color);
+    font-size: 1.0rem;
+
+    /* Floor for dragged text controls: 3 lines of text plus input padding and border. */
+    --mf-text-min-height: calc(3 * 1.4em + .8em + 2px);
+}
+
+.comfy-mobile-form-hidden {
+    display: none !important;
+}
+
+/* Floating Run button. The six dot handle is the only part that drags it. */
+.comfy-mobile-form-run-float {
+    position: fixed;
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+    gap: .25em;
+    padding: .25em;
+    border: 1px solid var(--border-color);
+    border-radius: .6em;
+    background-color: var(--comfy-menu-bg);
+    box-shadow: 0 .25em .75em rgba(0, 0, 0, .5);
+    /* The float is dragged, never scrolled. */
+    touch-action: none;
+}
+
+.comfy-mobile-form-run-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5em;
+    min-height: 44px;
+    padding: 0;
+    color: var(--descrip-text);
+    background-color: var(--comfy-input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: .35em;
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Drag handle: a 2 x 3 grid of dots, one 5px tile of the pattern per dot. */
+.comfy-mobile-form-run-handle::before {
+    content: "";
+    width: 10px;
+    height: 15px;
+    background-image: radial-gradient(currentColor 1.6px, transparent 1.7px);
+    background-size: 5px 5px;
+    background-repeat: repeat;
+}
+
+.comfy-mobile-form-run {
+    min-height: 44px;
+    padding: .4em 1em;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--foreground);
+    background-color: var(--primary);
+    border: none;
+    border-radius: .35em;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Back to graph, parked next to Run so dragging the handle moves both. */
+.comfy-mobile-form-run-float > .mobileform-phone-icon {
+    width: 2.5em;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1rem;
+    color: var(--input-text);
+    background-color: var(--comfy-input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: .35em;
+}
+
+.comfy-mobile-form-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    display: flex;
+    flex-direction: column;
+    gap: .75em;
+
+    width: 100%;
+    max-width: 56rem;
+    margin-inline: auto;
+    padding: calc(.5em + env(safe-area-inset-top)) .75em calc(.75em + env(safe-area-inset-bottom));
+
+    input, select, textarea, button, .comfy-mobile-form-note {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 40px;
+        padding: .4em .5em;
+        /* 16px keeps mobile browsers from zooming the page when a field is focused. */
+        font-size: 16px;
+        font-family: inherit;
+        color: var(--input-text);
+        background-color: var(--comfy-input-bg);
+        border: 1px solid var(--border-color);
+        border-radius: .35em;
+        touch-action: manipulation;
+    }
+
+    /* Multi-line text controls the user drags taller and shorter. */
+    textarea, .comfy-mobile-form-note {
+        line-height: 1.4;
+        /* Starting size; a dragged height is set inline on the element. */
+        height: 6em;
+        min-height: var(--mf-text-min-height);
+        overflow-y: auto;
+    }
+
+    input[type="color"] {
+        padding: .25em;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper,
+    input[type="color"]::-webkit-color-swatch {
+        padding: 0;
+        border: none;
+        border-radius: .2em;
+    }
+}
+
+/* Drag handle under every resizable text control. */
+.comfy-mobile-form-resize {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    height: 24px;
+    cursor: ns-resize;
+    /* The drag owns the gesture: no panning, no text selection, no synthetic mouse events. */
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    border: 1px solid var(--border-color);
+    border-radius: .35em;
+    background-color: var(--comfy-input-bg);
+}
+
+.comfy-mobile-form-resize::before {
+    content: "";
+    display: block;
+    width: 3em;
+    height: 4px;
+    margin: 9px auto;
+    border-radius: 999px;
+    background-color: var(--descrip-text);
+}
+
+/* Switch control for boolean widgets. */
+.comfy-mobile-form-toggle {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+}
+
+.comfy-mobile-form-toggle-track {
+    position: relative;
+    flex: 0 0 auto;
+    width: 3em;
+    height: 1.5em;
+    border-radius: 999px;
+    background-color: var(--border-color);
+    transition: background-color .1s ease;
+}
+
+.comfy-mobile-form-toggle-track::after {
+    content: "";
+    position: absolute;
+    top: .2em;
+    left: .2em;
+    width: 1.1em;
+    height: 1.1em;
+    border-radius: 50%;
+    background-color: var(--fg-color);
+    transition: transform .1s ease;
+}
+
+.comfy-mobile-form-toggle-on .comfy-mobile-form-toggle-track {
+    background-color: var(--primary);
+}
+
+.comfy-mobile-form-toggle-on .comfy-mobile-form-toggle-track::after {
+    transform: translateX(1.5em);
+}
+
+.comfy-mobile-form-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Short controls share a line, two columns at most. */
+.comfy-mobile-form-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .75em;
+}
+
+/* Full name of a truncated label, shown where the label is. Hover uses the title
+   attribute instead; this is what touch screens get. */
+.comfy-mobile-form-name-tip {
+    position: fixed;
+    z-index: 2;
+    box-sizing: border-box;
+    max-width: 18rem;
+    padding: .3em .5em;
+    border: 1px solid var(--border-color);
+    border-radius: .35em;
+    background-color: var(--comfy-menu-bg);
+    color: var(--input-text);
+    font-size: .85em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 .25em .75em rgba(0, 0, 0, .5);
+    pointer-events: none;
+}
+
+.comfy-mobile-form-widget {
+    /* Never more than two per line, but a column never narrower than a phone's. */
+    flex: 1 1 max(10rem, calc(50% - .5em));
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: .25em;
+
+    /* A hairline around every node, so the controls that came from one node read as one.
+       The first color is the fallback for browsers without color-mix. */
+    border: 1px solid var(--border-color);
+    border-color: color-mix(in srgb, var(--border-color), transparent 55%);
+    border-radius: .5em;
+    padding: .4em .5em;
+
+    label {
+        font-size: .85em;
+        color: var(--descrip-text);
+    }
+
+    /* A long node title is the one label that may break in the middle of a word. */
+    > label {
+        overflow-wrap: anywhere;
+    }
+
+    span {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Multi-line text controls take the whole line, and are the blocks with no outline. */
+.comfy-mobile-form-widget-wide {
+    flex: 1 1 100%;
+    border: none;
+    padding: 0;
+}
+
+/* Subgraphs take the whole line too, but stay an outlined card. */
+.comfy-mobile-form-widget-full {
+    flex: 1 1 100%;
+
+    /* The card is as wide as the whole form, so its controls line up in the same two
+       columns the nodes around it use instead of one right aligned stack. */
+    > .comfy-mobile-form-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(max(10rem, calc(50% - .5em)), 1fr));
+        gap: .25em .75em;
+    }
+
+    > .comfy-mobile-form-group > .comfy-mobile-form-field-text {
+        grid-column: 1 / -1;
+    }
+}
+
+.comfy-mobile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: .25em;
+}
+
+/* Label and control on one line. */
+.comfy-mobile-form-field {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    gap: .25em .5em;
+
+    /* Every value box in a column is the same length and flush right, so the boxes
+       line up down the column, leaving 4rem of the line for the (shortened) name. */
+    --mf-control-width: min(12rem, 100% - 4rem);
+
+    > label {
+        /* Takes all the room its value box leaves over, and keeps its name at the right
+           end of that room, touching the left side of the box. */
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: right;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    > input, > select, > button {
+        flex: 0 0 var(--mf-control-width);
+        width: auto;
+        min-width: 0;
+        /* A line with no label still puts its box at the right end of the column. */
+        margin-left: auto;
+    }
+
+    /* Multi-line controls keep their own height, which the drag handle sets inline. */
+    > textarea, > .comfy-mobile-form-note {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+
+    .comfy-mobile-form-toggle {
+        flex: 0 0 auto;
+        justify-content: flex-end;
+    }
+
+    input[type="color"] {
+        flex: 0 0 auto;
+        min-height: 0;
+        width: 3em;
+    }
+}
+
+/* Multi-line text keeps its label above the control. */
+.comfy-mobile-form-field-text {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: .25em;
+
+    > label {
+        flex: 0 1 auto;
+        text-align: start;
+        white-space: normal;
+        text-overflow: clip;
+    }
+
+    > input, > select, > textarea, > button, > .comfy-mobile-form-note {
+        width: 100%;
+    }
+}
+
+/* Mirrors the ComfyUI top bar progress bar, which this full screen form covers. */
+.comfy-mobile-form-progress {
+    flex: 0 0 auto;
+    height: 3px;
+    background-color: var(--primary);
+}
+
+/* Thumbnail strip of the images generated in this session, at the bottom of the form. */
+.comfy-mobile-form-images {
+    flex: 0 0 auto;
+    display: flex;
+    gap: .5em;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+
+    padding: .5em .75em calc(.5em + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border-color);
+    background-color: var(--comfy-menu-bg);
+}
+
+.comfy-mobile-form-images:empty {
+    display: none;
+}
+
+.comfy-mobile-form-thumb {
+    flex: 0 0 auto;
+    width: 5em;
+    height: 5em;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: .35em;
+    background-color: var(--comfy-input-bg);
+    /* No double tap zoom delay, no grey flash on tap. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.comfy-mobile-form-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Image viewer: the image is fitted to the screen, and tapping it shows its original
+   size, which the container then pans. */
+.comfy-mobile-form-viewer {
+    position: fixed;
+    inset: 0;
+    /* Over the form (1050), under dialogs (1100+). */
+    z-index: 1060;
+
+    /* A fitted picture cannot be panned; only the original size view scrolls. */
+    overflow: hidden;
+
+    padding: .75em;
+    background-color: rgba(0, 0, 0, .9);
+
+    img {
+        /* Fitted: the box is the screen itself, measured in viewport units, so its size
+           never comes from the picture or from a flex line. Mobile browsers that sized the
+           box from the image were drawing these pictures far smaller than the screen. */
+        position: absolute;
+        top: .75em;
+        left: .75em;
+        width: calc(100vw - 1.5em);
+        /* dvh is the screen as the browser's own toolbars come and go; vh is the fallback. */
+        height: calc(100vh - 1.5em);
+        height: calc(100dvh - 1.5em);
+        object-fit: contain;
+        cursor: zoom-in;
+    }
+
+    button {
+        position: fixed;
+        min-width: 2.75em;
+        min-height: 3.5em;
+        padding: .3em .6em;
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--input-text);
+        background-color: var(--comfy-input-bg);
+        border: 1px solid var(--border-color);
+        border-radius: .35em;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Close stays out of the way of the arrows and of the image itself. */
+    & .comfy-mobile-form-viewer-close {
+        right: .75em;
+        bottom: calc(.75em + env(safe-area-inset-bottom));
+        min-width: 4em;
+        font-size: 1rem;
+    }
+
+    & .comfy-mobile-form-viewer-prev {
+        left: .5em;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    & .comfy-mobile-form-viewer-next {
+        right: .5em;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+/* Original size: the picture keeps its own size and the viewer scrolls to pan it. */
+.comfy-mobile-form-viewer-zoomed {
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.comfy-mobile-form-viewer-zoomed img {
+    position: static;
+    width: auto;
+    height: auto;
+    cursor: zoom-out;
+}
