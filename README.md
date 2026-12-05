@@ -26,7 +26,7 @@ A "mobile-friendly" form will be automatically created based on that workflow.
 
 Screenshot from a phone -
 
-![Mobile](/screens/IMG_6537.JPG)
+![Mobile](/screens/IMG_6538.JPG)
 
 ## How to Use
 
